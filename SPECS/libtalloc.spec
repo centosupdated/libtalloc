@@ -5,8 +5,8 @@
 %{!?python_version: %global python_version %(%{__python} -c "from distutils.sysconfig import get_python_version; print(get_python_version())")}
 
 Name: libtalloc
-Version: 2.0.8
-Release: 4%{?dist}
+Version: 2.1.1
+Release: 1%{?dist}
 Group: System Environment/Daemons
 Summary: The talloc library
 License: LGPLv3+
@@ -115,6 +115,10 @@ rm -rf $RPM_BUILD_ROOT
 %postun -n pytalloc -p /sbin/ldconfig
 
 %changelog
+* Thu Sep 04 2014 Jakub Hrozek <jhrozek@redhat.com> - 2.1.1-1
+- New upstream release
+- Resolves: rhbz#1133932 - Rebase libtalloc to version 2.1.1 or newer
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.0.8-4
 - Mass rebuild 2014-01-24
 

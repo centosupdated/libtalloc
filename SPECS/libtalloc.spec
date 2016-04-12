@@ -5,7 +5,7 @@
 %{!?python_version: %global python_version %(%{__python} -c "from distutils.sysconfig import get_python_version; print(get_python_version())")}
 
 Name: libtalloc
-Version: 2.1.2
+Version: 2.1.5
 Release: 1%{?dist}
 Group: System Environment/Daemons
 Summary: The talloc library
@@ -115,6 +115,10 @@ rm -rf $RPM_BUILD_ROOT
 %postun -n pytalloc -p /sbin/ldconfig
 
 %changelog
+* Fri Apr  1 2016 Jakub Hrozek <jhrozek@redhat.com> - 2.1.5-1
+- Rebase to libtalloc 2.1.5
+- Related: rhbz#1322690
+
 * Wed Jun  3 2015 Jakub Hrozek <jhrozek@redhat.com> - 2.1.2-1
 - Resolves: rhbz#1226046 - Rebase libtalloc to at least 2.1.2 in RHEL-7.2
 

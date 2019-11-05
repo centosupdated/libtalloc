@@ -1,11 +1,5 @@
-%if 0%{?fedora} || 0%{?rhel} > 7
-%global with_python3 1
-%else
-%global with_python3 0
-%endif
-
 Name: libtalloc
-Version: 2.1.14
+Version: 2.1.16
 Release: 3%{?dist}
 Group: System Environment/Daemons
 Summary: The talloc library
@@ -16,16 +10,15 @@ Source: https://www.samba.org/ftp/talloc/talloc-%{version}.tar.gz
 BuildRequires: gcc
 BuildRequires: libxslt
 BuildRequires: docbook-style-xsl
-BuildRequires: python2-devel
-%if 0%{?with_python3}
 BuildRequires: python3-devel
-%endif
 BuildRequires: doxygen
 
 Provides: bundled(libreplace)
+Obsoletes: python2-talloc < %{version}-%{release}
+Obsoletes: python2-talloc-devel < %{version}-%{release}
+Obsoletes: python2-talloc-debuginfo < %{version}-%{release}
 
 # Patches
-Patch0001:  fstack_flags.patch
 
 %description
 A library that implements a hierarchical allocator with destructors.
@@ -38,31 +31,6 @@ Requires: libtalloc = %{version}-%{release}
 %description devel
 Header files needed to develop programs that link against the Talloc library.
 
-%package -n python2-talloc
-Group: Development/Libraries
-Summary: Python bindings for the Talloc library
-Requires: libtalloc = %{version}-%{release}
-Provides: pytalloc%{?_isa} = %{version}-%{release}
-Provides: pytalloc = %{version}-%{release}
-Obsoletes: pytalloc < 2.1.3
-%{?python_provide:%python_provide python2-talloc}
-
-%description -n python2-talloc
-Python 2 libraries for creating bindings using talloc
-
-%package -n python2-talloc-devel
-Group: Development/Libraries
-Summary: Development libraries for python2-talloc
-Requires: python2-talloc = %{version}-%{release}
-Provides: pytalloc-devel%{?_isa} = %{version}-%{release}
-Provides: pytalloc-devel = %{version}-%{release}
-Obsoletes: pytalloc-devel < 2.1.3
-%{?python_provide:%python_provide python2-talloc-devel}
-
-%description -n python2-talloc-devel
-Development libraries for python2-talloc
-
-%if 0%{?with_python3}
 %package -n python3-talloc
 Group: Development/Libraries
 Summary: Python bindings for the Talloc library
@@ -80,27 +48,14 @@ Requires: python3-talloc = %{version}-%{release}
 
 %description -n python3-talloc-devel
 Development libraries for python3-talloc
-%endif
 
 %prep
 %autosetup -n talloc-%{version} -p1
 
 %build
 
-%if 0%{?with_python3}
-PY3_CONFIG_FLAGS=--extra-python=%{__python3}
-%else
-PY3_CONFIG_FLAGS=""
-%endif
-
 # workaround for https://bugzilla.redhat.com/show_bug.cgi?id=1217376
 export python_LDFLAGS=""
-
-# https://bugzilla.redhat.com/show_bug.cgi?id=1597315 - libtalloc uses
-# Python 2 to build
-pathfix.py -n -p -i %{__python2} buildtools/bin/waf
-export RHEL_ALLOW_PYTHON2_FOR_BUILD=1
-export PYTHON=%{__python2}
 
 %configure --disable-rpath \
            --disable-rpath-install \
@@ -113,16 +68,9 @@ make %{?_smp_mflags} V=1
 doxygen doxy.config
 
 %check
-# https://bugzilla.redhat.com/show_bug.cgi?id=1597315 - libtalloc uses
-# Python 2 to build
-export RHEL_ALLOW_PYTHON2_FOR_BUILD=1
 make %{?_smp_mflags} check
 
 %install
-# https://bugzilla.redhat.com/show_bug.cgi?id=1597315 - libtalloc uses
-# Python 2 to build
-export RHEL_ALLOW_PYTHON2_FOR_BUILD=1
-
 make install DESTDIR=$RPM_BUILD_ROOT
 
 # Shared libraries need to be marked executable for
@@ -145,16 +93,6 @@ cp -a doc/man/* $RPM_BUILD_ROOT/%{_mandir}
 %{_mandir}/man3/talloc*.3.gz
 %{_mandir}/man3/libtalloc*.3.gz
 
-%files -n python2-talloc
-%{_libdir}/libpytalloc-util.so.*
-%{python2_sitearch}/talloc.so
-
-%files -n python2-talloc-devel
-%{_includedir}/pytalloc.h
-%{_libdir}/pkgconfig/pytalloc-util.pc
-%{_libdir}/libpytalloc-util.so
-
-%if 0%{?with_python3}
 %files -n python3-talloc
 %{_libdir}/libpytalloc-util.cpython*.so.*
 %{python3_sitearch}/talloc.cpython*.so
@@ -163,17 +101,25 @@ cp -a doc/man/* $RPM_BUILD_ROOT/%{_mandir}
 %{_includedir}/pytalloc.h
 %{_libdir}/pkgconfig/pytalloc-util.cpython-*.pc
 %{_libdir}/libpytalloc-util.cpython*.so
-%endif
 
 %ldconfig_scriptlets
 
-%ldconfig_scriptlets -n python2-talloc
-
-%if 0%{?with_python3}
 %ldconfig_scriptlets -n python3-talloc
-%endif
 
 %changelog
+* Tue Apr 30 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.1.16-3
+- Also obsolete python2-libtalloc-debuginfo
+- Resolves: rhbz#1567136 - libtalloc: Drop Python 2 subpackage from RHEL 8
+
+* Tue Apr 30 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.1.16-2
+- Remove python2 libraries on upgrade
+- Resolves: rhbz#1567136 - libtalloc: Drop Python 2 subpackage from RHEL 8
+
+* Wed Apr  3 2019 Jakub Hrozek <jhrozek@redhat.com> - 2.1.16-1
+- Resolves: rhbz#1684577 - Rebase libtalloc to version 2.1.16 for Samba
+- Resolves: rhbz#1597315 - libtalloc uses Python 2 to build
+- Resolves: rhbz#1567136 - libtalloc: Drop Python 2 subpackage from RHEL 8
+
 * Tue Sep 18 2018 Jakub Hrozek <jhrozek@redhat.com> - 2.1.14-3
 - Resolves: rhbz#1624136 - Review annocheck distro flag failures in libtalloc
 

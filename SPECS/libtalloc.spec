@@ -1,6 +1,6 @@
 Name: libtalloc
-Version: 2.2.0
-Release: 7%{?dist}
+Version: 2.3.1
+Release: 2%{?dist}
 Group: System Environment/Daemons
 Summary: The talloc library
 License: LGPLv3+
@@ -19,7 +19,6 @@ Obsoletes: python2-talloc-devel < %{version}-%{release}
 Obsoletes: python2-talloc-debuginfo < %{version}-%{release}
 
 # Patches
-Patch0001: py3_abi.patch
 
 %description
 A library that implements a hierarchical allocator with destructors.
@@ -108,6 +107,9 @@ cp -a doc/man/* $RPM_BUILD_ROOT/%{_mandir}
 %ldconfig_scriptlets -n python3-talloc
 
 %changelog
+* Tue Jun 2 2020 Isaac Boukris <iboukris@redhat.com> - 2.3.1-2
+- resolves: rhbz#1817560 - Update to version 2.3.1
+
 * Mon Nov 25 2019 Isaac Boukris <iboukris@redhat.com> - 2.2.0-7
 - related: rhbz#1754417 - Fix PY3 symbol names
 

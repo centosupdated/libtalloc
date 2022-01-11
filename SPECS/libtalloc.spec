@@ -5,8 +5,8 @@
 %endif
 
 Name: libtalloc
-Version: 2.3.2
-Release: 5%{?dist}
+Version: 2.3.3
+Release: 1%{?dist}
 Summary: The talloc library
 License: LGPLv3+
 URL: https://talloc.samba.org/
@@ -114,6 +114,9 @@ cp -a doc/man/man3 %{buildroot}%{_mandir}
 %endif
 
 %changelog
+* Mon Nov 29 2021 Pavel Filipenský <pfilipen@redhat.com> - 2.3.3-1
+- resolves: rhbz#2013581 - Rebase to version 2.3.3
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.3.2-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688

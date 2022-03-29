@@ -5,7 +5,7 @@
 %endif
 
 Name: libtalloc
-Version: 2.3.2
+Version: 2.3.3
 Release: 1%{?dist}
 Summary: The talloc library
 License: LGPLv3+
@@ -29,8 +29,8 @@ BuildRequires: doxygen
 BuildRequires: gnupg2
 
 Provides: bundled(libreplace)
-Obsoletes: python2-talloc < %{version}-%{release}
-Obsoletes: python2-talloc-devel < %{version}-%{release}
+Obsoletes: python2-talloc < 2.2.0-1
+Obsoletes: python2-talloc-devel < 2.2.0-1
 
 %description
 A library that implements a hierarchical allocator with destructors.
@@ -61,10 +61,10 @@ Development libraries for python3-talloc
 %endif
 
 %prep
-zcat %{SOURCE0} | gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} -
 %autosetup -n talloc-%{version} -p1
 
 %build
+zcat %{SOURCE0} | gpgv2 --quiet --keyring %{SOURCE2} %{SOURCE1} -
 # workaround for https://bugzilla.redhat.com/show_bug.cgi?id=1217376
 export python_LDFLAGS=""
 
@@ -114,6 +114,9 @@ cp -a doc/man/man3 %{buildroot}%{_mandir}
 %endif
 
 %changelog
+* Thu Nov 25 2021 Pavel Filipenský <pfilipen@redhat.com> - 2.3.3-1
+- resolves: rhbz#2013601 - Update to version 2.3.3
+
 * Tue May 11 2021 Andreas Schneider <asn@redhat.com> - 2.3.2-1
 - resolves: rhbz#1945014 - Update to version 2.3.2
 

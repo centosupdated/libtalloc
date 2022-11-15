@@ -5,8 +5,8 @@
 %endif
 
 Name: libtalloc
-Version: 2.3.3
-Release: 2%{?dist}
+Version: 2.3.4
+Release: 1%{?dist}
 Summary: The talloc library
 License: LGPLv3+
 URL: https://talloc.samba.org/
@@ -114,6 +114,9 @@ cp -a doc/man/man3 %{buildroot}%{_mandir}
 %endif
 
 %changelog
+* Mon Oct 24 2022 Andreas Schneider <asn@redhat.com> - 2.3.4-1
+- resolves: rhbz#2132056 - Update to version 2.3.4
+
 * Thu Aug 11 2022 Andreas Schneider <asn@redhat.com> - 2.3.3-2
 - resolves: rhbz#2100088 - Rebuild to include python3-talloc-devel in CRB
 

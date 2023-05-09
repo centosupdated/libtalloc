@@ -5,7 +5,7 @@
 %endif
 
 Name: libtalloc
-Version: 2.3.3
+Version: 2.3.4
 Release: 1%{?dist}
 Summary: The talloc library
 License: LGPLv3+
@@ -114,6 +114,9 @@ cp -a doc/man/man3 %{buildroot}%{_mandir}
 %endif
 
 %changelog
+* Thu Oct 20 2022 Andreas Schneider <asn@redhat.com> - 2.3.4-1
+- resolves: rhbz#2132000 - Rebase to version 2.3.4
+
 * Mon Nov 29 2021 Pavel Filipenský <pfilipen@redhat.com> - 2.3.3-1
 - resolves: rhbz#2013581 - Rebase to version 2.3.3
 
